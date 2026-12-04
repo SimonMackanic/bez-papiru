@@ -1,0 +1,70 @@
+/* Bez papíru – verze 5: černá / šedá + planety (fotografie NASA, volné dílo) */
+
+:root { --bg: #050505; --bg-2: #0b0b0c; --text: #f3f3f4; --text-2: #a3a5ab; --text-3: #6c6e74;
+  --sklo: rgba(255, 255, 255, .045); --sklo-okraj: rgba(255, 255, 255, .11); }
+.pozadi { background:
+  radial-gradient(900px 520px at 50% 110%, rgba(255, 255, 255, .07), transparent 70%),
+  radial-gradient(700px 500px at 85% -10%, rgba(255, 255, 255, .05), transparent 70%),
+  linear-gradient(180deg, #050505 0%, #0a0a0b 60%, #101012 100%); }
+#aurora { opacity: .35; }
+.zrno { opacity: .12; }
+
+/* jemná mřížka a čáry jako v předloze */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px); background-size: 4px 4px;
+  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent); }
+
+/* tlačítka: bílá místo modré */
+.tl-hlavni { background: linear-gradient(180deg, #ffffff, #d8d8db); color: #0b0b0d;
+  box-shadow: inset 0 1px 0 #fff, 0 10px 34px rgba(255, 255, 255, .14); }
+.tl-hlavni:hover { box-shadow: inset 0 1px 0 #fff, 0 14px 44px rgba(255, 255, 255, .24); }
+.obor.aktivni { color: #0b0b0d; }
+.obor-ind { background: linear-gradient(180deg, #fff, #d8d8db); box-shadow: 0 8px 24px rgba(255, 255, 255, .15); }
+.logo i { background: linear-gradient(145deg, #ffffff, #b9bcc4 55%, #3a3c42); box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(255, 255, 255, .2); }
+.logo i::after { border-color: #0b0b0d; }
+.intro-logo i::after { border-color: #0b0b0d; }
+.app-hlas { background: radial-gradient(circle at 35% 30%, #ffffff, #d9dbe0 25%, #8a8d95 55%, #3b3d43 80%, #18191c); box-shadow: 0 20px 60px rgba(255, 255, 255, .18), inset 0 -10px 24px rgba(0, 0, 0, .45); }
+.app-hlas svg { color: #0b0b0d; }
+.kurzor { border-color: rgba(255, 255, 255, .7); }
+.prechod { background: linear-gradient(180deg, #ffffff 20%, #8c8e94 100%); -webkit-background-clip: text; background-clip: text; }
+.uvod h1 .meni span { background: linear-gradient(180deg, #ffffff 10%, #9a9ca2 110%); -webkit-background-clip: text; background-clip: text; }
+.manifest-text .m.akcent.svit { background: linear-gradient(180deg, #fff, #9a9ca2); -webkit-background-clip: text; background-clip: text; }
+.krouzek .tah { filter: drop-shadow(0 0 6px rgba(255, 255, 255, .5)); }
+.karta.zvyraznena, .cena.doporucena, .po { background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02) 60%); }
+
+/* planety */
+section { overflow-x: clip; }
+.planeta { position: absolute; pointer-events: none; user-select: none; z-index: -1; mix-blend-mode: screen; will-change: transform; }
+.pl-jupiter { width: min(1500px, 120vw); left: 50%; top: -6%; transform: translateX(-50%); opacity: .95;
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 45%, transparent 100%); }
+.pl-obzor { width: 110vw; left: -5vw; bottom: -2%; opacity: .55; filter: grayscale(.3);
+  mask-image: linear-gradient(180deg, transparent, #000 35%, #000 70%, transparent); }
+.uvod { position: relative; isolation: isolate; }
+.uvod .svetlo { background: radial-gradient(closest-side, rgba(255, 255, 255, .18), transparent); }
+.manifest { position: relative; isolation: isolate; }
+.pl-mesic { width: min(760px, 80vw); right: -18vw; top: 50%; translate: 0 -50%; opacity: .55; filter: grayscale(1) contrast(1.15); border-radius: 50%;
+  animation: otaceni 140s linear infinite; mask-image: radial-gradient(circle, #000 66%, transparent 71%); }
+@keyframes otaceni { to { rotate: 360deg; } }
+.pl-zeme { height: 120%; right: -8%; top: -10%; opacity: .85; mask-image: linear-gradient(90deg, transparent, #000 30%); }
+#kalkulacka { position: relative; isolation: isolate; }
+.pl-mars { width: min(420px, 50vw); left: -10vw; top: 10%; opacity: .75; filter: saturate(.85); border-radius: 50%;
+  mask-image: radial-gradient(circle, #000 66%, transparent 71%); }
+#kontakt { position: relative; isolation: isolate; }
+.pl-mesic2 { width: min(1100px, 110vw); left: 50%; bottom: -55%; translate: -50% 0; opacity: .22; filter: grayscale(1);
+  mask-image: radial-gradient(circle, #000 60%, transparent 71%); }
+
+/* číslované štítky sekcí */
+.sekce-cislo { display: flex; align-items: baseline; gap: 12px; font-size: 15px; color: var(--text); margin-bottom: 40px; letter-spacing: -.01em; }
+.sekce-cislo span { font-size: 12px; color: var(--text-3); letter-spacing: .1em; }
+.sekce-cislo::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255, 255, 255, .14), transparent); margin-left: 10px; translate: 0 -4px; }
+
+/* notebook v ukázce – neutrální */
+.nb-kpi .modra { background: #17171b; }
+
+@media (max-width: 960px) {
+  .pl-jupiter { width: 210vw; top: 40px; opacity: .8; }
+  .pl-mesic { right: -45vw; opacity: .4; }
+  .pl-zeme { display: none; }
+  .pl-mars { left: -30vw; top: 0; width: 70vw; opacity: .5; }
+  .sekce-cislo { margin-bottom: 26px; }
+}

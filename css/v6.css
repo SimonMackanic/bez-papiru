@@ -1,0 +1,43 @@
+/* Bez papíru – verze 6: čistá černá, hvězdy, černá díra, sjednocené fotky */
+
+:root { --bg: #000; --bg-2: #000; }
+body { background: #000; }
+.pozadi { background: radial-gradient(1200px 600px at 50% 120%, rgba(255, 255, 255, .05), transparent 70%), #000; }
+#aurora { display: none; }
+body::before { opacity: .22; }
+.zrno { opacity: .07; }
+#hvezdy { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* sklo o něco tmavší, ať na černé nesvítí */
+.sklo { background: rgba(255, 255, 255, .035); border-color: rgba(255, 255, 255, .09); }
+.nav .obal { background: rgba(10, 10, 11, .55); }
+
+/* všechny fotky jednotně: černobílé, stříbrný nádech, měkké okraje (nic uříznutého) */
+.planeta { filter: grayscale(1) contrast(1.08) brightness(.95); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.pl-jupiter { top: -2%; opacity: .9;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 72%, transparent 100%), radial-gradient(ellipse 50% 50% at 50% 50%, #000 50%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 28%, #000 72%, transparent 100%), radial-gradient(ellipse 50% 50% at 50% 50%, #000 50%, transparent 100%); }
+.pl-obzor { opacity: .4; }
+.pl-mars { filter: grayscale(.85) contrast(1.1) brightness(.85); opacity: .6; }
+.pl-mesic, .pl-mesic2 { filter: grayscale(1) contrast(1.15) brightness(.9); }
+.pl-galaxie { width: min(1100px, 100vw); left: 50%; top: 4%; translate: -50% 0; opacity: .35; z-index: -1;
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 65%); mask-image: radial-gradient(circle, #000 25%, transparent 65%); }
+#cena { position: relative; isolation: isolate; }
+
+/* černá díra */
+.dira-sekce { position: relative; isolation: isolate; min-height: 135vh; display: grid; place-items: start center; text-align: center; padding: 120px 0 0; overflow: hidden; }
+.dira-obal { position: absolute; left: 0; right: 0; top: 14%; height: 100%; z-index: -1; display: grid; place-items: center; }
+#cernaDira { width: min(1200px, 140vw); aspect-ratio: 1; }
+.dira-text { position: relative; }
+.dira-text h2 { font-size: clamp(38px, 6vw, 80px); }
+.dira-text .podnadpis { max-width: 560px; }
+.padajici { position: absolute; inset: 0; pointer-events: none; }
+.padajici span { position: absolute; font-size: 14px; color: rgba(255, 255, 255, .7); padding: 8px 14px; border-radius: 10px; background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12); white-space: nowrap; opacity: 0; }
+
+@media (max-width: 960px) {
+  .pl-galaxie { width: 160vw; }
+  .dira-sekce { min-height: 110vh; padding: 100px 0 0; }
+  .dira-obal { top: 20%; }
+  #cernaDira { width: 170vw; max-width: none; justify-self: center; margin-left: calc((100vw - 170vw) / 2); }
+}

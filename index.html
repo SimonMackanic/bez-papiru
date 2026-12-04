@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bez papíru – aplikace na míru pro realitní makléře</title>
+<meta name="description" content="Po prohlídce nadiktujete a aplikace připraví zápis, úkoly i zprávu pro zájemce. Aplikace na míru s AI pro realitní makléře. Zarezervujte si 20minutovou ukázku.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="Bez papíru – po prohlídce už žádné večerní přepisování">
+<meta property="og:description" content="Aplikace na míru s AI pro realitní makléře. Ukázka za 20 minut přes Google Meet.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.6' stop-color='%23c9ccd3'/%3E%3Cstop offset='1' stop-color='%232a2c31'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10 9h8l4 4v10H10z' fill='none' stroke='white' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/v4.css">
+<link rel="stylesheet" href="css/v5.css">
+<link rel="stylesheet" href="css/v6.css">
+<link rel="stylesheet" href="css/v5.css">
+</head>
+<body>
+<div class="prubeh" id="prubeh" aria-hidden="true"></div>
+<div class="pozadi" aria-hidden="true"></div>
+<canvas id="aurora" aria-hidden="true"></canvas>
+<canvas id="hvezdy" aria-hidden="true"></canvas>
+<canvas id="pole" aria-hidden="true"></canvas>
+<div class="kurzor-svetlo" id="kurzorSvetlo" aria-hidden="true"></div>
+<div class="kurzor" id="kurzor" aria-hidden="true"><span id="kurzorText"></span></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro-logo"><i></i><span>Bez papíru</span></div><div class="intro-cara"><b></b></div></div>
+<div class="zrno" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="modryPrechod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9ccd3"/></linearGradient></defs></svg>
+
+<header class="nav">
+  <div class="obal sklo">
+    <a class="logo" href="#"><i aria-hidden="true"></i>Bez papíru</a>
+    <ul>
+      <li><a href="#jak">Jak to funguje</a></li>
+      <li><a href="#funkce">Co umí</a></li>
+      <li><a href="#cena">Cena</a></li>
+      <li><a href="#otazky">Otázky</a></li>
+    </ul>
+    <a class="tl tl-hlavni js-rezervace" href="#kontakt">Ukázka zdarma</a>
+  </div>
+</header>
+
+<main>
+<!-- ÚVOD -->
+<section class="uvod">
+  <img class="planeta pl-jupiter" src="img/jupiter-srpek.jpg" alt="" aria-hidden="true" data-paralaxa="0.25">
+  <img class="planeta pl-obzor" src="img/zeme-obzor.jpg" alt="" aria-hidden="true">
+  <div class="obal">
+    <span class="stitek sklo pilulka objev">Aplikace na míru pro realitní makléře</span>
+    <h1 class="prechod objev zpozdeni-1" style="margin-top:26px">Po <span class="meni" id="meni"><span>prohlídce</span></span> nadiktujete.<br>Zbytek udělá aplikace.</h1>
+    <p class="podnadpis objev zpozdeni-2">Zápis, úkoly i hotová zpráva pro zájemce za pár vteřin. Žádné večerní přepisování poznámek – ušetříte hodiny každý týden.</p>
+    <div class="tlacitka objev zpozdeni-3">
+      <a class="tl tl-hlavni js-rezervace" href="#kontakt">Zarezervovat ukázku (20 min)
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="tl tl-sklo sklo" href="#video">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>Podívat se na video</a>
+    </div>
+  </div>
+
+  <div class="scena" aria-hidden="true">
+    
+    <div class="svetlo"></div>
+
+    <div class="telefon">
+      <div class="displej">
+        <span class="app-cas">16:42</span>
+        <div class="app-titul">Po prohlídce</div>
+        <div class="app-pod">Byt 3+1 · Brno-Žabovřesky</div>
+        <div class="app-hlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <div class="app-prepis" id="prepis"></div>
+        <div class="app-kus"><b>✓ Zápis z prohlídky</b><span>Paní Marková, zájem trvá, řeší financování</span></div>
+        <div class="app-kus"><b>✓ 2 úkoly</b><span>Poslat rozměry pozemku · zavolat v pátek</span></div>
+        <div class="app-kus"><b>✓ Zpráva pro zájemce</b><span>Připravená k odeslání</span></div>
+      </div>
+    </div>
+
+    <div class="plovouci sklo karta-zprava">
+      <div class="ikona-kruh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3>Interní zůstane interní</h3>
+      <p>Co do zprávy pro zájemce nepatří, aplikace nepošle.</p>
+    </div>
+    <div class="plovouci sklo karta-krouzek">
+      <h3>Ušetřený čas</h3>
+      <p>týdně u aktivního makléře</p>
+      <div class="krouzek"><svg viewBox="0 0 96 96"><circle class="stopa" cx="48" cy="48" r="42"/><circle class="tah" cx="48" cy="48" r="42"/></svg><b>až 6 h</b></div>
+    </div>
+    <div class="plovouci sklo pilulka pilulka-plovouci">Report majiteli jedním klikem</div>
+  </div>
+  <div class="obal">
+    <div class="cisla">
+      <div class="karta sklo svetlo-mys objev"><b class="prechod"><span data-pocitadlo="30">0</span> s</b><span>od diktování k hotové zprávě</span></div>
+      <div class="karta sklo svetlo-mys objev zpozdeni-1"><b class="prechod">až <span data-pocitadlo="6">0</span> h</b><span>ušetřeného času týdně</span><small>náš odhad u aktivního makléře</small></div>
+      <div class="karta sklo svetlo-mys objev zpozdeni-2"><b class="prechod"><span data-pocitadlo="0">0</span></b><span>večerů nad přepisováním poznámek</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="pas" aria-hidden="true"><div class="pas-obsah" id="pas"></div></div>
+
+<!-- PROBLÉM -->
+<section id="problem">
+  <div class="sekce-cislo obal"><span>01</span>Problém.</div>
+  <div class="obal">
+    <div class="hlava-sekce">
+      <span class="stitek sklo pilulka objev">Znáte to</span>
+      <h2 class="prechod rozdel">Prodáváte nemovitosti.<br>Ne přepisujete poznámky.</h2>
+    </div>
+    <div class="trojice">
+      <div class="karta sklo svetlo-mys objev"><div class="cislo prechod">21:30</div><h3>Večer přepisujete prohlídky</h3><p>Poznámky z auta, z hlavy, z papírku. Pak zápis, úkoly a ještě e-mail každému zájemci.</p></div>
+      <div class="karta sklo svetlo-mys objev zpozdeni-1"><div class="cislo prechod">×12</div><h3>Pořád stejné zprávy</h3><p>Zájemcům po prohlídce, majitelům každý týden. Pokaždé znovu, pokaždé ručně.</p></div>
+      <div class="karta sklo svetlo-mys objev zpozdeni-2"><div class="cislo prechod">§</div><h3>A k tomu povinnosti</h3><p>Smlouva, katastr, energetický průkaz v inzerci, AML. Stačí jedna zapomenutá věc.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFEST – slova se rozsvěcují při scrollu -->
+<section class="manifest" id="manifest">
+  <img class="planeta pl-mesic" src="img/mesic.jpg" alt="" aria-hidden="true" data-paralaxa="-0.12">
+  <div class="obal">
+    <p class="manifest-text" id="manifestText">Makléř nemá sedět večer u počítače a přepisovat, co už jednou řekl. Má být u klientů, prodávat a mít volno. Proto stavíme aplikace, které papírování udělají za vás – v pár vteřinách, na míru vašemu oboru, za pevnou cenu.</p>
+  </div>
+</section>
+
+<!-- JAK TO FUNGUJE – příběh při scrollu -->
+<section id="jak">
+  <div class="sekce-cislo obal"><span>02</span>Jak to funguje.</div>
+  <div class="obal">
+    <div class="hlava-sekce">
+      <span class="stitek sklo pilulka objev">Jak to funguje</span>
+      <h2 class="prechod rozdel">Tři kroky. Pár vteřin.</h2>
+    </div>
+    <div class="pribeh">
+      <div class="pribeh-telefon" aria-hidden="true">
+        <div class="telefon"><div class="displej">
+          <span class="app-cas">16:42</span>
+          <div class="obrazovka aktivni" data-obr="1">
+            <div class="app-titul">Po prohlídce</div><div class="app-pod">Dům 4+1 · Rájec-Jestřebí</div>
+            <div class="app-hlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+            <div class="app-prepis"><b>„…střecha je po rekonstrukci, paní Zemanová chce rozměry pozemku a ptala se na komín…“</b></div>
+          </div>
+          <div class="obrazovka" data-obr="2">
+            <div class="app-titul">Zpracovávám</div><div class="app-pod">Poznámka · 48 s</div>
+            <div class="zpracovani"><div class="kolecko"></div><div>Rozpoznávám nemovitost a zájemce…</div><div class="radky" style="width:80%"><i></i><i style="width:70%"></i><i style="width:85%"></i></div></div>
+          </div>
+          <div class="obrazovka" data-obr="3">
+            <div class="app-titul">Hotovo</div><div class="app-pod">Zkontrolujte a odešlete</div>
+            <div class="app-kus"><b>✓ Zápis z prohlídky</b><span>Zemanová – zájem trvá, řeší pozemek a komín</span></div>
+            <div class="app-kus"><b>✓ 2 úkoly</b><span>Rozměry pozemku · revize komína do pátku</span></div>
+            <div class="app-kus"><b>✓ Zpráva pro zájemce</b><span>„Dobrý den, paní Zemanová, děkuji za dnešní…“</span></div>
+            <div class="app-kus" style="border-color:rgba(255,208,138,.3)"><b class="interni">● Jen pro vás</b><span>Majitel zvažuje zdražení – do zprávy nedáno</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="pribeh-kroky">
+        <div class="pribeh-krok aktivni" data-krok="1"><span class="nazev">Krok 1</span><h3 class="prechod">Nadiktujete, jak to bylo</h3>
+          <p>Hned po prohlídce, klidně v autě. Mluvíte jako kolegovi – žádné formuláře, žádné kolonky.</p><div class="pilulky"><span class="pilulka sklo">„Ehm“ nevadí</span><span class="pilulka sklo">I bez internetu se uloží</span></div></div>
+        <div class="pribeh-krok" data-krok="2"><span class="nazev">Krok 2</span><h3 class="prechod">Aplikace pochopí souvislosti</h3>
+          <p>Pozná nemovitost i zájemce, dohledá historii z e-mailů a poznámek a připraví všechno, co by vám jinak zabralo večer.</p><div class="pilulky"><span class="pilulka sklo">Zápis a úkoly</span><span class="pilulka sklo">Známé závady</span><span class="pilulka sklo">Zpráva pro zájemce</span></div></div>
+        <div class="pribeh-krok" data-krok="3"><span class="nazev">Krok 3</span><h3 class="prechod">Zkontrolujete a odešlete</h3>
+          <p>Nic neodchází samo. Interní věci, které do zprávy pro zájemce nepatří, zůstanou jen u vás.</p><div class="pilulky"><span class="pilulka sklo">Vše v historii zakázky</span><span class="pilulka sklo">Report majiteli jedním klikem</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VYZKOUŠEJTE SI TO -->
+<section id="vyzkousejte">
+  <div class="sekce-cislo obal"><span>03</span>Ukázka.</div>
+  <div class="obal">
+    <div class="hlava-sekce">
+      <span class="stitek sklo pilulka objev">Vyzkoušejte si to</span>
+      <h2 class="prechod rozdel">Vyberte poznámku.<br>Podívejte se, co z ní bude.</h2>
+      <p class="podnadpis objev">Ukázka na smyšlených datech. Začínáme u makléřů – a stejný princip funguje i v dalších oborech.</p>
+      <div class="obory sklo objev" id="obory" role="tablist">
+        <button class="obor aktivni" data-obor="makler" role="tab">Realitní makléř</button>
+        <button class="obor" data-obor="hypo" role="tab">Hypoteční poradce</button>
+        <button class="obor" data-obor="remeslo" role="tab">Řemeslník</button>
+        <span class="obor-ind" id="oborInd"></span>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="karta sklo svetlo-mys objev">
+        <h3 id="demoTitul">Poznámka z prohlídky</h3>
+        <div class="vzory" id="vzory"></div>
+        <div class="poznamka" id="poznamka"></div>
+        <button class="tl tl-hlavni" id="zpracovat" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l2 5.5 5.5 2-5.5 2L12 18l-2-5.5L4.5 10.5l5.5-2z"/></svg>Zpracovat poznámku</button>
+      </div>
+      <div class="karta sklo svetlo-mys vysledek objev zpozdeni-1">
+        <div class="zalozky" role="tablist" id="zalozky">
+          <button class="zalozka aktivni" data-z="zprava" role="tab">Zpráva pro zájemce</button>
+          <button class="zalozka" data-z="zapis" role="tab">Zápis</button>
+          <button class="zalozka" data-z="ukoly" role="tab">Úkoly</button>
+          <button class="zalozka" data-z="interni" role="tab">Jen pro vás</button>
+        </div>
+        <div class="vystup" id="vystup"><span class="prazdny">Vyberte poznámku a klikněte na „Zpracovat poznámku“.</span></div>
+        <div class="vystup-pata"><span id="vystupCas"></span><span>Nic se neodesílá samo – vy rozhodnete.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNKCE – vodorovná galerie -->
+<section id="funkce" class="galerie">
+  <div class="galerie-lepidlo">
+    <img class="planeta pl-zeme" src="img/zeme-srpek.jpg" alt="" aria-hidden="true">
+    <div class="obal galerie-hlava">
+      <span class="stitek sklo pilulka objev">Co aplikace umí</span>
+      <h2 class="prechod rozdel">Všechno na jednom místě.</h2>
+      <div class="galerie-pruh"><i id="galeriePruh"></i></div>
+    </div>
+    <div class="galerie-pas" id="galeriePas">
+      <article class="g-karta sklo svetlo-mys">
+        <div class="g-ilu ilu-hlas"><div class="vlna"><i style="--d:0.00s;--h:0.3"></i><i style="--d:0.07s;--h:0.6"></i><i style="--d:0.14s;--h:0.9"></i><i style="--d:0.21s;--h:0.5"></i><i style="--d:0.28s;--h:1"></i><i style="--d:0.35s;--h:0.7"></i><i style="--d:0.42s;--h:0.4"></i><i style="--d:0.49s;--h:0.85"></i><i style="--d:0.56s;--h:0.55"></i><i style="--d:0.63s;--h:0.95"></i><i style="--d:0.70s;--h:0.35"></i><i style="--d:0.77s;--h:0.75"></i><i style="--d:0.84s;--h:0.5"></i><i style="--d:0.91s;--h:0.9"></i><i style="--d:0.98s;--h:0.4"></i><i style="--d:1.05s;--h:0.65"></i><i style="--d:1.12s;--h:0.3"></i></div><span class="pilulka sklo">„…zájem trvá, chce rozměry pozemku…“</span></div>
+        <span class="g-cislo">01</span><h3>Poznámka po prohlídce</h3><p>Nadiktujete v autě a dostanete zápis, úkoly s termíny, známé závady a hotovou zprávu pro zájemce.</p></article>
+      <article class="g-karta sklo svetlo-mys">
+        <div class="g-ilu ilu-report"><div class="list"><b>Report – Dům 5+1, Boskovice</b><span>Prohlídky tento týden</span><div class="sloupce"><i style="--h:35%;--d:0.00s"></i><i style="--h:55%;--d:0.08s"></i><i style="--h:40%;--d:0.16s"></i><i style="--h:80%;--d:0.24s"></i><i style="--h:65%;--d:0.32s"></i><i style="--h:95%;--d:0.40s"></i><i style="--h:70%;--d:0.48s"></i></div><span>12 prohlídek · 3 vážní zájemci</span></div></div>
+        <span class="g-cislo">02</span><h3>Report majiteli jedním klikem</h3><p>Čísla, prohlídky, zájemci a doporučení. Upravíte, vytisknete do PDF, označíte jako odeslaný.</p></article>
+      <article class="g-karta sklo svetlo-mys">
+        <div class="g-ilu ilu-par"><div class="par-uzel stred">N003</div><div class="par-uzel" style="--a:-60deg;--d:0.00s">Z005 · 94 %</div><div class="par-uzel" style="--a:10deg;--d:0.12s">Z012 · 88 %</div><div class="par-uzel" style="--a:80deg;--d:0.24s">Z002 · 81 %</div><div class="par-uzel" style="--a:150deg;--d:0.36s">Z019 · 72 %</div></div>
+        <span class="g-cislo">03</span><h3>Najít zájemce</h3><p>K nemovitosti hned ukáže, kdo z vašich zájemců se hodí – a proč zrovna on.</p></article>
+      <article class="g-karta sklo svetlo-mys">
+        <div class="g-ilu ilu-rano"><div class="slunce"></div><div class="rano-radky"><span>08:30 · 4 nové poptávky</span><span>10:00 · Prohlídka Lesná</span><span class="hori">Odpovědět Kolářové – zvažuje konkurenci</span></div></div>
+        <span class="g-cislo">04</span><h3>Ranní přehled</h3><p>Co vás dnes čeká, komu odpovědět a co hoří. S návrhem odpovědi.</p></article>
+      <article class="g-karta sklo svetlo-mys">
+        <div class="g-ilu ilu-zakon"><ul><li class="ok">Smlouva o zprostředkování</li><li class="ok">Výpis z katastru</li><li class="chybi">PENB v inzerci</li><li class="ok">AML identifikace</li></ul></div>
+        <span class="g-cislo">05</span><h3>Povinnosti ze zákona</h3><p>Smlouva, katastr, energetický průkaz, AML. U každé zakázky vidíte, co chybí.</p></article>
+      <article class="g-karta sklo svetlo-mys">
+        <div class="g-ilu ilu-zamek"><div class="zamek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></div></div>
+        <span class="g-cislo">06</span><h3>Vaše data zůstávají vaše</h3><p>Telefony a osobní údaje klientů do AI nejdou. Nic neprodáváme ani nesdílíme. Denní zálohy.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- KALKULAČKA -->
+<section id="kalkulacka">
+  <div class="sekce-cislo obal"><span>04</span>Úspora.</div>
+  <img class="planeta pl-mars" src="img/mars.jpg" alt="" aria-hidden="true" data-paralaxa="-0.18">
+  <div class="obal">
+    <div class="hlava-sekce">
+      <span class="stitek sklo pilulka objev">Kolik ušetříte</span>
+      <h2 class="prechod rozdel">Spočítejte si to sami.</h2>
+    </div>
+    <div class="kalk">
+      <div class="karta sklo svetlo-mys objev">
+        <div class="posuvnik"><label for="kProhlidky">Prohlídek týdně <output id="oProhlidky"></output></label><input type="range" id="kProhlidky" min="1" max="25" value="8"></div>
+        <div class="posuvnik"><label for="kMinuty">Minut papírování po jedné prohlídce <output id="oMinuty"></output></label><input type="range" id="kMinuty" min="5" max="60" step="5" value="25"></div>
+        <div class="posuvnik"><label for="kSazba">Kolik vám vynese hodina práce <output id="oSazba"></output></label><input type="range" id="kSazba" min="200" max="2000" step="100" value="600"></div>
+        <p class="kalk-poznamka">Počítáme, že aplikace zkrátí papírování po prohlídce zhruba o 80 %. Je to odhad, ne záruka.</p>
+      </div>
+      <div class="karta sklo svetlo-mys zvyraznena kalk-vysledek objev zpozdeni-1">
+        <div><span class="stitek">Ušetříte měsíčně</span><div class="velke prechod" id="kHodiny">0 h</div></div>
+        <div class="radek"><span>Hodnota ušetřeného času</span><b id="kKoruny">0 Kč</b></div>
+        <div class="radek"><span>Aplikace se zaplatí za</span><b id="kNavratnost">–</b></div>
+        <a class="tl tl-hlavni js-rezervace" href="#kontakt">Chci to vidět na ukázce</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PŘED / PO – posuvník -->
+<section id="pred-po">
+  <div class="obal">
+    <div class="hlava-sekce">
+      <span class="stitek sklo pilulka objev">Jeden den makléře</span>
+      <h2 class="prechod rozdel">Posuňte a porovnejte.</h2>
+    </div>
+    <div class="srovnani sklo objev" id="srovnani" style="--pozice:50%">
+      <div class="vrstva vrstva-po">
+        <span class="vrstva-stitek">S Bez papíru · pár minut</span>
+        <div class="po-mrizka">
+          <div class="po-karta"><b>✓ Zápis z prohlídky</b><span>Lesná · Novákovi · pozitivní</span></div>
+          <div class="po-karta"><b>✓ Zpráva pro zájemce</b><span>Připravená k odeslání</span></div>
+          <div class="po-karta"><b>✓ 3 úkoly s termínem</b><span>PENB zítra · volat v pátek</span></div>
+          <div class="po-karta"><b>✓ Report majiteli</b><span>Odeslán 16:05</span></div>
+          <div class="po-karta velka"><b>Večer volno</b><span>Žádné přepisování poznámek</span></div>
+        </div>
+      </div>
+      <div class="vrstva vrstva-pred">
+        <span class="vrstva-stitek">Dnes · 1–2 hodiny večer</span>
+        <div class="papiry">
+          <div class="papir" style="--r:-6deg;left:6%;top:16%">Novák – výtah?? PENB poslat!!</div>
+          <div class="papir" style="--r:4deg;left:30%;top:40%">Zemanová – rozměry pozemku, komín ???</div>
+          <div class="papir" style="--r:-3deg;left:9%;top:58%">REPORT Boskovice do pátku</div>
+          <div class="papir" style="--r:7deg;left:40%;top:12%">Kolář nabídl 2,8 – volat majiteli</div>
+          <div class="papir zluty" style="--r:-9deg;left:22%;top:76%">21:40 – ještě 4 maily</div>
+        </div>
+      </div>
+      <div class="rukojet" aria-hidden="true"><span>‹ ›</span></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Porovnání před a po" id="srovnaniRange">
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO A UKÁZKA -->
+<section id="video">
+  <div class="obal">
+    <div class="hlava-sekce">
+      <span class="stitek sklo pilulka objev">Ukázka</span>
+      <h2 class="prechod rozdel">Podívejte se,<br>jak to vypadá v praxi.</h2>
+    </div>
+    <!-- TODO: vložit video (YouTube / LinkedIn) – nahradit tento blok iframem -->
+    <div class="video sklo objev">
+      <button class="prehrat" type="button" aria-label="Přehrát video" onclick="alert('Video doplníme brzy.')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      <span class="popis">Poznámka po prohlídce → hotová zpráva pro zájemce</span>
+    </div>
+    <div class="ukazky">
+      <div class="notebook objev" id="notebook"><div class="nb-obrazovka"><div class="nb-app">
+        <aside><b>Asistent makléře</b><span class="akt">Dnes</span><span>Kalendář</span><span>Úkoly</span><span>Nemovitosti</span><span>Klienti</span></aside>
+        <div class="nb-obsah"><div class="nb-hlava"><b>Dnes</b><span>Pondělí · Lukáš Horák</span></div>
+          <div class="nb-kpi"><div><span>Aktivní zakázky</span><b data-n="8">0</b></div><div class="modra"><span>Objem nabídky</span><b><span data-n="39.7" data-des="1">0</span> mil.</b></div><div><span>Prohlídky 7 dní</span><b data-n="9">0</b></div><div><span>Ozvat se</span><b data-n="14">0</b></div></div>
+          <div class="nb-dva"><div class="nb-panel"><span>Výkon letos</span><div class="nb-graf"><i style="--h:30%;--d:0.00s"></i><i style="--h:45%;--d:0.06s"></i><i style="--h:38%;--d:0.12s"></i><i style="--h:60%;--d:0.18s"></i><i style="--h:52%;--d:0.24s"></i><i style="--h:70%;--d:0.30s"></i><i style="--h:64%;--d:0.36s"></i><i style="--h:85%;--d:0.42s"></i><i style="--h:78%;--d:0.48s"></i><i style="--h:92%;--d:0.54s"></i><i style="--h:70%;--d:0.60s"></i><i style="--h:88%;--d:0.66s"></i></div></div>
+          <div class="nb-panel"><span>Úkoly na dnes</span><div class="nb-ukol" style="--d:.6s">Zavolat Zemanové – komín</div><div class="nb-ukol" style="--d:1.1s">Poslat PENB Novákovi</div><div class="nb-ukol" style="--d:1.6s">Report Boskovice</div></div></div>
+        </div></div></div><div class="nb-spodek"></div></div>
+      
+    </div>
+    <p class="poznamka-ukazka">Ukázka na smyšlených datech.</p>
+  </div>
+</section>
+
+<!-- ČERNÁ DÍRA -->
+<section class="dira-sekce" id="dira">
+  <div class="dira-obal" aria-hidden="true"><canvas id="cernaDira"></canvas>
+    <div class="padajici" id="padajici"><span>Zápis z prohlídky</span><span>E-mail zájemci</span><span>Report majiteli</span><span>Úkoly na zítra</span><span>Poznámka z auta</span><span>Excel</span></div></div>
+  <div class="obal dira-text">
+    <span class="stitek sklo pilulka objev">Kam zmizí papírování</span>
+    <h2 class="prechod rozdel">Hodiny přepisování<br>pošlete do černé díry.</h2>
+    <p class="podnadpis objev">Poznámky, zápisy, zprávy zájemcům i reporty majitelům – všechno, co vám dnes bere večery, za vás udělá aplikace. Vám zůstane čas na klienty.</p>
+  </div>
+</section>
+
+<!-- OD UKÁZKY KE SPUŠTĚNÍ -->
+<section id="spusteni">
+  <div class="obal">
+    <div class="hlava-sekce">
+      <span class="stitek sklo pilulka objev">Od ukázky ke spuštění</span>
+      <h2 class="prechod rozdel">Za dva týdny pracujete bez papíru.</h2>
+    </div>
+    <div class="kroky osa"><svg class="osa-cara" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path id="osaCesta" d="M80 20 C 300 -10, 400 50, 500 20 S 760 -10, 920 20"/></svg>
+      <div class="krok objev"><span class="nazev">Den 1</span><h3>Ukázka přes Meet</h3><p>20 minut, na vaší poznámce z prohlídky.</p><span class="pilulka sklo">Zdarma</span></div>
+      <div class="krok objev zpozdeni-1"><span class="nazev">Týden 1</span><h3>Úprava na míru</h3><p>Vaše šablony zpráv, reportů a postup práce.</p><span class="pilulka sklo">Pevná cena předem</span></div>
+      <div class="krok objev zpozdeni-2"><span class="nazev">Týden 2</span><h3>Spuštění</h3><p>Zaškolení za 30 minut a podpora, když něco potřebujete.</p><span class="pilulka sklo">Na počítači i v mobilu</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CENA -->
+<section id="cena">
+  <img class="planeta pl-galaxie" src="img/galaxie.jpg" alt="" aria-hidden="true" data-paralaxa="0.12">
+  <div class="sekce-cislo obal"><span>05</span>Cena.</div>
+  <div class="obal">
+    <div class="hlava-sekce">
+      <span class="stitek sklo pilulka objev">Cena</span>
+      <h2 class="prechod rozdel">Pevná cena předem.<br>Žádná překvapení.</h2>
+      <p class="podnadpis objev">Jednorázově za úpravu na míru, pak měsíčně za provoz, aktualizace a podporu. Kdykoli můžete skončit.</p>
+    </div>
+    <div class="ceny">
+      <div class="cena sklo svetlo-mys objev">
+        <span class="typ">Šablona pro makléře</span>
+        <div class="castka prechod" data-cena="sablona">–</div><div class="mesicne" data-cena="sablona-mesic"></div>
+        <ul><li>Hotová aplikace pro makléře</li><li>Vaše logo a údaje</li><li>Spuštění do pár dní</li><li>Podpora e-mailem</li></ul>
+        <a class="tl tl-sklo sklo js-rezervace" href="#kontakt">Chci ukázku</a>
+      </div>
+      <div class="cena sklo svetlo-mys doporucena objev zpozdeni-1">
+        <span class="odznak">Nejčastější volba</span>
+        <span class="typ">Základ na míru</span>
+        <div class="castka prechod" data-cena="zaklad">–</div><div class="mesicne" data-cena="zaklad-mesic"></div>
+        <ul><li>Vše ze šablony</li><li>Úpravy podle vašeho postupu</li><li>Vaše šablony zpráv a reportů</li><li>Zaškolení přes Meet</li></ul>
+        <a class="tl tl-hlavni js-rezervace" href="#kontakt">Zarezervovat ukázku</a>
+      </div>
+      <div class="cena sklo svetlo-mys objev zpozdeni-2">
+        <span class="typ">Na míru</span>
+        <div class="castka prechod" data-cena="mira">–</div><div class="mesicne" data-cena="mira-mesic"></div>
+        <ul><li>Vše ze Základu</li><li>Napojení na vaše nástroje</li><li>Funkce navíc podle potřeby</li><li>Přednostní podpora</li></ul>
+        <a class="tl tl-sklo sklo js-rezervace" href="#kontakt">Probrat na ukázce</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROČ MY -->
+<section id="proc">
+  <div class="obal">
+    <div class="hlava-sekce">
+      <span class="stitek sklo pilulka objev">Proč Bez papíru</span>
+      <h2 class="prechod rozdel">Nejsme obecná agentura.</h2>
+    </div>
+    <div class="ctyri">
+      <div class="karta sklo svetlo-mys objev"><h3>Známe váš obor</h3><p>Stavíme pro makléře – víme, co se děje po prohlídce.</p></div>
+      <div class="karta sklo svetlo-mys objev zpozdeni-1"><h3>Rychle</h3><p>Hotový základ upravíme na míru, ne měsíce vývoje.</p></div>
+      <div class="karta sklo svetlo-mys objev zpozdeni-2"><h3>Pevná cena</h3><p>Víte předem, kolik zaplatíte. Měsíčně jen za provoz.</p></div>
+      <div class="karta sklo svetlo-mys objev zpozdeni-3"><h3>Osobně</h3><p>Přijedeme nebo se spojíme přes Meet. Mluvíte s lidmi, kteří to stavěli.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OTÁZKY -->
+<section id="otazky">
+  <div class="obal">
+    <div class="hlava-sekce">
+      <span class="stitek sklo pilulka objev">Časté otázky</span>
+      <h2 class="prechod rozdel">Na co se ptají makléři</h2>
+    </div>
+    <div class="otazky">
+      <details class="sklo objev"><summary>Kde budou moje data?</summary><p>Data patří vám a nikomu je neposkytujeme. Telefony, e-maily a osobní údaje klientů se do AI neposílají – AI dostává jen to, co potřebuje k napsání zápisu nebo zprávy. Na ukázce vám přesně ukážeme, jak to funguje.</p></details>
+      <details class="sklo objev"><summary>Co když to přestane fungovat?</summary><p>Provoz a opravy jsou součástí měsíčního poplatku. Aplikace si dělá denní zálohy, takže o data nepřijdete.</p></details>
+      <details class="sklo objev"><summary>Jak dlouho se to budu učit?</summary><p>Hlavní věc je jedno tlačítko: nadiktovat poznámku. Zaškolení přes Meet trvá kolem 30 minut.</p></details>
+      <details class="sklo objev"><summary>Funguje to v mobilu?</summary><p>Ano. Na počítači máte přehled a tabulky, v mobilu velké tlačítko na diktování – ideální hned po prohlídce.</p></details>
+      <details class="sklo objev"><summary>Musím něco instalovat?</summary><p>Ne. Aplikace běží v prohlížeči a do mobilu si ji přidáte jako ikonu na plochu.</p></details>
+      <details class="sklo objev"><summary>Můžu skončit?</summary><p>Kdykoli. Měsíční poplatek zrušíte a svá data si odnesete s sebou.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="sekce-cislo obal"><span>06</span>Kontakt.</div>
+  <img class="planeta pl-mesic2" src="img/mesic.jpg" alt="" aria-hidden="true" data-paralaxa="0.1">
+  <div class="obal kontakt">
+    <div class="karta sklo svetlo-mys zvyraznena objev">
+      <span class="stitek">Ukázka zdarma · 20 minut · Google Meet</span>
+      <h2 class="prechod" style="margin-top:14px">Uvidíte to na vlastní oči.</h2>
+      <p style="color:var(--text-2);margin-top:16px">Vezměte si poznámku z nějaké nedávné prohlídky – vyzkoušíme ji rovnou na ní. Nic vás to nestojí a k ničemu se nezavazujete.</p>
+      <a class="tl tl-hlavni js-rezervace" id="rezervaceOdkaz" href="#formular" style="margin-top:24px">Vybrat termín v kalendáři</a>
+      <div class="udaje">
+        <!-- TODO: doplnit skutečný e-mail a telefon -->
+        <span>E-mail: <a href="mailto:ahoj@bez-papiru.cz">ahoj@bez-papiru.cz</a></span>
+        <span>Brno · Praha · online</span>
+      </div>
+    </div>
+    <div class="karta sklo svetlo-mys objev zpozdeni-1" id="formular">
+      <h3 style="margin-bottom:18px">Nebo nám nechte kontakt</h3>
+      <form id="kontaktForm" novalidate>
+        <label class="pole">Jméno<input type="text" name="jmeno" autocomplete="name" required></label>
+        <label class="pole">Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
+        <label class="pole">E-mail<input type="email" name="email" autocomplete="email" required></label>
+        <label class="pole">Zpráva (nepovinné)<textarea name="zprava" placeholder="Např. kdy se vám hodí zavolat"></textarea></label>
+        <input type="hidden" name="zdroj" id="zdrojPole">
+        <label class="souhlas"><input type="checkbox" name="souhlas" required><span>Souhlasím, abyste mě kontaktovali ohledně ukázky (telefonem nebo e-mailem). <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></span></label>
+        <button class="tl tl-hlavni" type="submit">Odeslat</button>
+        <p class="form-zprava" id="formZprava" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- jen pro ty, kdo přišli z QR kódu na dopise -->
+<div class="dopis-pruh sklo" id="dopisPruh" role="region" aria-label="Pro příjemce dopisu">
+  <p><b>Dostal jste od nás dopis?</b> Děkujeme, že jste se podíval.</p>
+  <a class="tl tl-hlavni js-rezervace" href="#kontakt">Ukázka zdarma</a>
+  <button class="zavrit" type="button" aria-label="Zavřít">×</button>
+</div>
+
+<div class="obri-znak" aria-hidden="true"><span>Bez papíru</span></div>
+<footer>
+  <div class="obal">
+    <div>
+      <a class="logo" href="#"><i aria-hidden="true"></i>Bez papíru</a>
+      <p style="margin:12px 0 0">Šimon Mackanič · Brno<br>© <span id="rok">2026</span> Bez papíru</p>
+    </div>
+    <div class="odkazy">
+      <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>
+      <a href="cookies.html">Cookies</a>
+      <span>Fotografie planet: NASA</span>
+      <!-- TODO: odkaz na LinkedIn -->
+      <a href="#" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/v2.js"></script>
+<script src="js/v3.js"></script>
+<script src="js/v4.js"></script>
+<script src="js/v5.js"></script>
+<script src="js/v6.js"></script>
+<script src="js/v5.js"></script>
+</body>
+</html>
