@@ -4,7 +4,7 @@ const NASTAVENI = {
   rezervaceUrl: "",
   // TODO: kam se odešle formulář (např. Formspree / vlastní endpoint). Prázdné = otevře se e-mail.
   formularUrl: "",
-  email: "ahoj@bez-papiru.cz", // TODO: skutečný e-mail
+  email: "mackanic@bez-papiru.cz",
   // TODO: ceny ještě ladíme (zatím Haukův návrh z docs/monetizace)
   ceny: {
     sablona: "10 000 Kč", "sablona-mesic": "+ provoz od 290 Kč měsíčně",
